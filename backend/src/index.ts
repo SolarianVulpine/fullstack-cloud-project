@@ -18,6 +18,7 @@ const pool = new Pool({
         database: process.env.DB_NAME,    // Database name
         password: process.env.DB_PASSWORD,// Database password
         port: parseInt(process.env.DB_PORT || '5432'), // Database port
+        ssl: { rejectUnauthorized: false }
 });
 
 // Simple test endpoint
