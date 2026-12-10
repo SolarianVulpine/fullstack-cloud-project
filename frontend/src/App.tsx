@@ -1,23 +1,46 @@
-import React from 'react';
-import logo from './logo.svg';
+import React, { useState, useEffect } from 'react';
 import './App.css';
 
 function App() {
+  // State for storing the message from backend
+  const [message, setMessage] = useState('');
+
+  // State for storing data from database
+  const [data, setData] = useState<any[]>([]);
+
+  // Get API URL from environment variables or use localhost as fallback
+  const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:3001/api';
+
+  // Effect hook to fetch data when component mounts
+  useEffect(() => {
+    // Fetch simple message from backend
+    fetch(`${apiUrl}/message`)
+      .then(res => res.json())
+      .then(data => setMessage(data.text))
+      .catch(err => console.error('Error fetching message:', err));
+
+    // Fetch data from backend (which comes from database)
+    fetch(`${apiUrl}/data`)
+      .then(res => res.json())
+      .then(data => setData(data))
+      .catch(err => console.error('Error fetching data:', err));
+  }, [apiUrl]); // Dependency array ensures effect runs when apiUrl changes
+
   return (
     <div className="App">
       <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+        <h1>Cloud Infrastructure Project</h1>
+
+        {/* Display message from backend */}
+        <p>Message from backend: {message}</p>
+
+        <h2>Data from Database:</h2>
+        <ul>
+          {/* Map through data array and display each item */}
+          {data.map((item, index) => (
+            <li key={index}>{JSON.stringify(item)}</li>
+          ))}
+        </ul>
       </header>
     </div>
   );
