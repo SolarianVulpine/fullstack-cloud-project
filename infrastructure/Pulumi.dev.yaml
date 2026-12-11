@@ -1,2 +1,4 @@
 config:
   aws:region: us-east-2
+  infrastructure:dbPassword:
+    secure: AAABAClhEykmt8NaavboeeJlUvH2MIg0bKpk9eFjjrHq0cCCapmW+vUHGonjJT3E2qobxvDUDPcF1+XavOmHapqxfYXYWJa4tVXu
