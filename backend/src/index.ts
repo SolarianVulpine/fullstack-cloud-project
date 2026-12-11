@@ -24,7 +24,7 @@ const pool = new Pool({
 // Simple test endpoint
 app.get('/api/message', (req, res) => {
         // Returns a simple JSON response
-        res.json({ text: 'Hello from the backend!' });
+        res.json({ text: 'Hello from Beanstalk!' });
 });
 
 // Database interaction endpoint
@@ -44,7 +44,7 @@ app.get('/api/data', async (req, res) => {
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {
-        res.json({ status: 'OK' });
+        res.status(200).json({ status: 'ok' });
 });
 
 // Server configuration
